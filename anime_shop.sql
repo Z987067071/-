@@ -10,7 +10,7 @@ Target Server Type    : MYSQL
 Target Server Version : 80019
 File Encoding         : 65001
 
-Date: 2026-05-12 11:21:12
+Date: 2026-05-25 10:15:38
 */
 
 SET FOREIGN_KEY_CHECKS=0;
@@ -43,7 +43,7 @@ INSERT INTO `buyer_info` VALUES ('3', '1999834598331097089', '胡歌', '44162219
 INSERT INTO `buyer_info` VALUES ('4', '1999834598331097089', '真彭于晏', '442534198906052356', '1', '', '2026-03-16 10:25:58', '2026-03-16 10:21:05', '2026-03-16 10:21:05');
 INSERT INTO `buyer_info` VALUES ('5', '1999834598331097089', '纳兹', '442516200012251648', '1', '', '2026-03-20 14:27:24', '2026-03-20 14:23:21', '2026-03-20 14:23:21');
 INSERT INTO `buyer_info` VALUES ('6', '2034895749309763586', 'zktest', '442568198805123564', '1', '', '2026-03-20 15:48:21', '2026-03-20 15:46:59', '2026-03-20 15:46:59');
-INSERT INTO `buyer_info` VALUES ('7', '1999834598331097089', '八云紫', '432622199811263286', '0', null, null, '2026-03-20 16:51:57', '2026-03-20 16:51:57');
+INSERT INTO `buyer_info` VALUES ('7', '1999834598331097089', '八云紫', '432622199811263286', '1', '', '2026-05-12 14:59:30', '2026-03-20 16:51:57', '2026-03-20 16:51:57');
 
 -- ----------------------------
 -- Table structure for b_banner
@@ -127,7 +127,7 @@ CREATE TABLE `comic_con_ticket` (
 -- Records of comic_con_ticket
 -- ----------------------------
 INSERT INTO `comic_con_ticket` VALUES ('2', '4', '2', '5.1早鸟票', '75.00', '5', '1995', '2000', '1', '5', '2026-02-15 00:00:00', '2026-03-01 00:00:00', '1', '2026-02-14 15:01:14', '2026-05-12 11:08:45');
-INSERT INTO `comic_con_ticket` VALUES ('3', '4', '2', '5.1VIP票', '175.00', '6', '996', '1000', '1', '5', '2026-02-15 00:00:00', '2026-03-01 00:00:00', '1', '2026-02-14 15:01:56', '2026-05-12 10:15:16');
+INSERT INTO `comic_con_ticket` VALUES ('3', '4', '2', '5.1VIP票', '175.00', '6', '993', '1000', '1', '5', '2026-02-15 00:00:00', '2026-03-01 00:00:00', '1', '2026-02-14 15:01:56', '2026-05-12 14:56:43');
 INSERT INTO `comic_con_ticket` VALUES ('4', '6', '3', '早鸟票', '75.00', null, '5000', '5000', '1', '5', '2026-04-15 12:00:00', '2026-04-25 12:00:00', '1', '2026-03-20 11:34:08', '2026-03-24 14:18:26');
 INSERT INTO `comic_con_ticket` VALUES ('5', '6', '3', '普通票', '85.00', null, '20000', '20000', '1', '5', '2026-04-15 12:00:00', '2026-05-04 12:00:00', '1', '2026-03-20 11:45:13', '2026-03-24 14:18:27');
 INSERT INTO `comic_con_ticket` VALUES ('6', '6', '3', 'VIP票', '150.00', null, '5000', '5000', '1', '2', '2026-04-15 12:00:00', '2026-05-04 12:00:00', '1', '2026-03-20 11:46:05', '2026-03-24 14:18:38');
@@ -160,7 +160,7 @@ CREATE TABLE `f_feedback` (
   KEY `idx_user_id` (`user_id`) COMMENT '按用户ID查询工单',
   KEY `idx_status` (`status`) COMMENT '按工单状态筛选',
   KEY `idx_create_time` (`create_time`) COMMENT '按创建时间排序'
-) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='移动端工单反馈主表';
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='移动端工单反馈主表';
 
 -- ----------------------------
 -- Records of f_feedback
@@ -174,6 +174,7 @@ INSERT INTO `f_feedback` VALUES ('6', '1999834598331097089', '我想增加妖精
 INSERT INTO `f_feedback` VALUES ('7', '2034895749309763586', '这是一个工单!!!!', '2', '收到', 'zktest', '管理员', '2026-03-20 16:41:25', '2026-03-20 16:43:19', '2026-03-20 16:43:19', '0');
 INSERT INTO `f_feedback` VALUES ('8', '1999834598331097089', 'hhahahaaaaaa', '2', '111', '管理员1', '管理员', '2026-03-24 18:14:24', '2026-03-24 18:18:21', '2026-03-24 18:18:21', '0');
 INSERT INTO `f_feedback` VALUES ('9', '1999834598331097089', 'aaaaaaaaaaaaa', '0', null, '管理员1', '', '2026-03-26 10:45:59', null, '2026-03-26 10:45:59', '0');
+INSERT INTO `f_feedback` VALUES ('10', '1999834598331097089', '我想申请宝可梦的IP', '2', '', '管理员1', '管理员', '2026-05-12 14:57:26', '2026-05-12 14:59:48', '2026-05-12 14:59:48', '0');
 
 -- ----------------------------
 -- Table structure for f_feedback_image
@@ -222,7 +223,7 @@ CREATE TABLE `f_feedback_reply` (
   `is_delete` tinyint(1) NOT NULL DEFAULT '0' COMMENT '逻辑删除：0-未删 1-已删',
   PRIMARY KEY (`id`),
   KEY `idx_feedback_id` (`feedback_id`) COMMENT '工单ID索引'
-) ENGINE=InnoDB AUTO_INCREMENT=16 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='工单回复表';
+) ENGINE=InnoDB AUTO_INCREMENT=18 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='工单回复表';
 
 -- ----------------------------
 -- Records of f_feedback_reply
@@ -242,6 +243,8 @@ INSERT INTO `f_feedback_reply` VALUES ('12', '7', '1999834598331097089', '111', 
 INSERT INTO `f_feedback_reply` VALUES ('13', '8', '1999834598331097089', 'nihao', '0', '管理员1', '2026-03-24 18:14:30', '0');
 INSERT INTO `f_feedback_reply` VALUES ('14', '8', '1999834598331097089', '你好', '1', '管理员', '2026-03-24 18:18:15', '0');
 INSERT INTO `f_feedback_reply` VALUES ('15', '9', '1999834598331097089', '瞅你咋地', '0', '管理员1', '2026-03-26 10:46:07', '0');
+INSERT INTO `f_feedback_reply` VALUES ('16', '10', '1999834598331097089', '111', '0', '管理员1', '2026-05-12 14:57:30', '0');
+INSERT INTO `f_feedback_reply` VALUES ('17', '10', '1999834598331097089', '收到', '1', '管理员', '2026-05-12 14:59:42', '0');
 
 -- ----------------------------
 -- Table structure for order_ticket_relation
@@ -267,7 +270,7 @@ CREATE TABLE `order_ticket_relation` (
   UNIQUE KEY `uk_verify_code` (`verify_code`),
   KEY `idx_order_id` (`order_id`),
   KEY `idx_user_id` (`user_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=30 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='漫展票务核销关联表';
+) ENGINE=InnoDB AUTO_INCREMENT=33 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='漫展票务核销关联表';
 
 -- ----------------------------
 -- Records of order_ticket_relation
@@ -301,6 +304,9 @@ INSERT INTO `order_ticket_relation` VALUES ('26', '58', '77', '19998345983310970
 INSERT INTO `order_ticket_relation` VALUES ('27', '59', '78', '1999834598331097089', '5', '真彭于晏', '442534********2356', '957771-01', null, '0', null, null, '0', '2026-05-12 10:33:44', '2026-05-12 10:33:44');
 INSERT INTO `order_ticket_relation` VALUES ('28', '60', '79', '1999834598331097089', '5', '胡歌', '441622********6645', '918425-01', null, '1', '2026-05-12 10:47:00', 'sdd', '0', '2026-05-12 10:38:56', '2026-05-12 10:46:59');
 INSERT INTO `order_ticket_relation` VALUES ('29', '61', '80', '1999834598331097089', '5', '胡歌', '441622********6645', '937858-01', null, '0', null, null, '0', '2026-05-12 11:08:45', '2026-05-12 11:08:45');
+INSERT INTO `order_ticket_relation` VALUES ('30', '63', '84', '1999834598331097089', '6', '纳兹', '442516********1648', '701239-01', null, '1', '2026-05-12 14:59:05', 'ZK', '0', '2026-05-12 14:56:43', '2026-05-12 14:59:05');
+INSERT INTO `order_ticket_relation` VALUES ('31', '63', '85', '1999834598331097089', '6', '真彭于晏', '442534********2356', '701239-02', null, '1', '2026-05-12 14:59:09', 'ZK', '0', '2026-05-12 14:56:43', '2026-05-12 14:59:08');
+INSERT INTO `order_ticket_relation` VALUES ('32', '63', '86', '1999834598331097089', '6', '胡歌', '441622********6645', '701239-03', null, '1', '2026-05-12 14:59:12', 'ZK', '0', '2026-05-12 14:56:43', '2026-05-12 14:59:11');
 
 -- ----------------------------
 -- Table structure for product_sku
@@ -469,7 +475,7 @@ CREATE TABLE `p_community_comment` (
   KEY `idx_post` (`post_id`),
   KEY `idx_parent` (`parent_id`),
   KEY `idx_user` (`user_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=36 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='社区帖子评论表';
+) ENGINE=InnoDB AUTO_INCREMENT=37 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='社区帖子评论表';
 
 -- ----------------------------
 -- Records of p_community_comment
@@ -507,6 +513,7 @@ INSERT INTO `p_community_comment` VALUES ('32', '7', '1999834598331097089', '30'
 INSERT INTO `p_community_comment` VALUES ('33', '7', '1999834598331097089', '0', '啊啊啊啊', '', '管理员1', 'http://localhost:8080/avatar/b3d235174dfd43daa5e6a5e0552a071c.png', '0', '1', '2026-03-23 10:13:06', '2026-03-23 10:13:38');
 INSERT INTO `p_community_comment` VALUES ('34', '7', '1999834598331097089', '33', '测试一下啊', '', '管理员1', 'http://localhost:8080/avatar/b3d235174dfd43daa5e6a5e0552a071c.png', '0', '0', '2026-03-23 10:13:17', '2026-03-23 10:13:17');
 INSERT INTO `p_community_comment` VALUES ('35', '8', '1999834598331097089', '0', 'aaaaa', 'http://localhost:8080/communityPostComment/5b3cef83404d49749e4dd04299b2f36f.jpg', '管理员1', 'http://localhost:8080/avatar/b3d235174dfd43daa5e6a5e0552a071c.png', '1', '0', '2026-03-24 18:12:27', '2026-03-24 18:12:31');
+INSERT INTO `p_community_comment` VALUES ('36', '9', '1999834598331097089', '0', '111', '', '管理员1', 'http://localhost:8080/avatar/e947ea950c22415fa86455c158574440.jpg', '0', '0', '2026-05-12 14:57:54', '2026-05-12 14:57:54');
 
 -- ----------------------------
 -- Table structure for p_community_comment_like
@@ -565,7 +572,7 @@ CREATE TABLE `p_community_post` (
   KEY `idx_user` (`user_id`),
   KEY `idx_status` (`status`),
   KEY `idx_create_time` (`create_time`)
-) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='社区帖子表';
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='社区帖子表';
 
 -- ----------------------------
 -- Records of p_community_post
@@ -577,7 +584,8 @@ INSERT INTO `p_community_post` VALUES ('4', '1999847752930926594', 'http://local
 INSERT INTO `p_community_post` VALUES ('5', '1999834598331097089', 'http://localhost:8080/avatar/b3d235174dfd43daa5e6a5e0552a071c.png', '管理员1', '测试新帖子', '12313123', 'http://localhost:8080/communityPost/1867ef141e0948e6a4d70cde06b5ba2f.jpg,http://localhost:8080/communityPost/6c2347e4273448d28b3b2a6b2adb7223.jpg', '2', '7', '17', '1', '2026-03-19 14:16:58', '2026-03-23 10:03:33');
 INSERT INTO `p_community_post` VALUES ('6', '2000219241932894209', 'http://localhost:8080/avatar/34facd0d70434469ae9386b380e276fe.jpg', 'gggg', 'ceshi2222', '1321313', 'http://localhost:8080/communityPost/90112bfde33341a89a58b7da43b06658.jpg', '1', '3', '4', '1', '2026-03-19 14:38:25', '2026-03-23 10:03:33');
 INSERT INTO `p_community_post` VALUES ('7', '1999834598331097089', 'http://localhost:8080/avatar/b3d235174dfd43daa5e6a5e0552a071c.png', 'admin', '我是apex高手', '啊啊啊啊啊啊啊啊啊啊再快点再快点', 'http://localhost:8080/communityPost/e95974aee199406eb7acb96a603a0378.gif', '2', '5', '36', '1', '2026-03-20 13:59:13', '2026-03-23 10:26:59');
-INSERT INTO `p_community_post` VALUES ('8', '1999834598331097089', 'http://localhost:8080/avatar/b3d235174dfd43daa5e6a5e0552a071c.png', '管理员1', 'hahahha', '11111', 'http://localhost:8080/communityPost/228ad4c2467844f4bf408db5af147dad.jpg', '1', '1', '4', '1', '2026-03-24 18:12:15', '2026-03-26 11:18:57');
+INSERT INTO `p_community_post` VALUES ('8', '1999834598331097089', 'http://localhost:8080/avatar/b3d235174dfd43daa5e6a5e0552a071c.png', '管理员1', 'hahahha', '11111', 'http://localhost:8080/communityPost/228ad4c2467844f4bf408db5af147dad.jpg', '1', '1', '5', '1', '2026-03-24 18:12:15', '2026-05-14 09:43:15');
+INSERT INTO `p_community_post` VALUES ('9', '1999834598331097089', 'http://localhost:8080/avatar/e947ea950c22415fa86455c158574440.jpg', '管理员1', 'ceshi', '111', '', '1', '1', '3', '1', '2026-05-12 14:57:43', '2026-05-12 14:57:54');
 
 -- ----------------------------
 -- Table structure for p_community_post_like
@@ -593,7 +601,7 @@ CREATE TABLE `p_community_post_like` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_post_user` (`post_id`,`user_id`) COMMENT '一个用户只能给一个帖子点赞一次',
   KEY `idx_post_id` (`post_id`) COMMENT '优化帖子点赞数查询'
-) ENGINE=InnoDB AUTO_INCREMENT=18 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='社区帖子点赞关联表';
+) ENGINE=InnoDB AUTO_INCREMENT=19 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='社区帖子点赞关联表';
 
 -- ----------------------------
 -- Records of p_community_post_like
@@ -606,6 +614,7 @@ INSERT INTO `p_community_post_like` VALUES ('14', '6', '2000219241932894209', '0
 INSERT INTO `p_community_post_like` VALUES ('15', '7', '1999847752930926594', '0', '2026-03-20 14:06:16', '2026-03-20 14:06:16');
 INSERT INTO `p_community_post_like` VALUES ('16', '7', '1999834598331097089', '0', '2026-03-23 09:47:22', '2026-03-23 09:47:22');
 INSERT INTO `p_community_post_like` VALUES ('17', '8', '1999834598331097089', '0', '2026-03-24 18:12:20', '2026-03-24 18:12:20');
+INSERT INTO `p_community_post_like` VALUES ('18', '9', '1999834598331097089', '0', '2026-05-12 14:57:48', '2026-05-12 14:57:48');
 
 -- ----------------------------
 -- Table structure for p_order
@@ -645,7 +654,7 @@ CREATE TABLE `p_order` (
   KEY `idx_pay_status` (`pay_status`),
   KEY `idx_order_type` (`order_type`),
   KEY `idx_buyer_ids` (`buyer_ids`(10))
-) ENGINE=InnoDB AUTO_INCREMENT=62 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='订单主表';
+) ENGINE=InnoDB AUTO_INCREMENT=64 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='订单主表';
 
 -- ----------------------------
 -- Records of p_order
@@ -708,6 +717,8 @@ INSERT INTO `p_order` VALUES ('58', '20260512101516727751', '1999834598331097089
 INSERT INTO `p_order` VALUES ('59', '20260512103344957771', '1999834598331097089', '85.00', '85.00', '0.00', '0.00', '1', '1', '1', '', '', '', '', '', '', '2026-05-12 10:33:47', null, null, null, '2026-05-12 10:33:44', '2026-05-12 10:33:47', '0', '1', '1', '4');
 INSERT INTO `p_order` VALUES ('60', '20260512103856918425', '1999834598331097089', '85.00', '85.00', '0.00', '0.00', '2', '1', '3', '', '', '', '', '', '', '2026-05-12 10:38:59', null, '2026-05-12 02:47:00', null, '2026-05-12 10:38:56', '2026-05-12 02:47:00', '0', '1', '1', '3');
 INSERT INTO `p_order` VALUES ('61', '20260512110845937858', '1999834598331097089', '85.00', '85.00', '0.00', '0.00', '1', '1', '1', '', '13411568489', '', '', '', '', '2026-05-12 11:08:48', null, null, null, '2026-05-12 11:08:45', '2026-05-12 11:08:48', '0', '1', '1', '3');
+INSERT INTO `p_order` VALUES ('62', '20260512145613229849', '1999834598331097089', '3300.00', '3300.00', '0.00', '0.00', '1', '1', '2', '胡歌', '13544153345', '浙江省杭州市江干区斤斤计较经济界', '顺丰', 'SF12345689498', '', '2026-05-12 14:56:17', '2026-05-12 06:58:58', null, null, '2026-05-12 14:56:13', '2026-05-12 06:58:58', '0', '0', '0', '');
+INSERT INTO `p_order` VALUES ('63', '20260512145643701239', '1999834598331097089', '474.00', '474.00', '0.00', '0.00', '1', '1', '3', '', '13499785262', '', '', '', '', '2026-05-12 14:56:47', null, '2026-05-12 06:59:12', null, '2026-05-12 14:56:43', '2026-05-12 06:59:12', '0', '1', '1', '5,4,3');
 
 -- ----------------------------
 -- Table structure for p_order_item
@@ -736,7 +747,7 @@ CREATE TABLE `p_order_item` (
   KEY `idx_product_id` (`product_id`),
   KEY `idx_order_no` (`order_no`),
   KEY `idx_buyer_id` (`buyer_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=81 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='订单项表（订单商品明细）';
+) ENGINE=InnoDB AUTO_INCREMENT=87 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='订单项表（订单商品明细）';
 
 -- ----------------------------
 -- Records of p_order_item
@@ -821,6 +832,12 @@ INSERT INTO `p_order_item` VALUES ('77', '58', '20260512101516727751', '4', '6',
 INSERT INTO `p_order_item` VALUES ('78', '59', '20260512103344957771', '4', '5', '早鸟票', '上海·2026CP32', 'http://localhost:8080/upload/f2a9f334-c427-42e0-8aed-3b95e81f411d.jpg', '85.00', '1', '85.00', '4', '真彭于晏', '442534********2356', '2026-05-12 10:33:44', '2026-05-12 10:33:44', '0');
 INSERT INTO `p_order_item` VALUES ('79', '60', '20260512103856918425', '4', '5', '早鸟票', '上海·2026CP32', 'http://localhost:8080/upload/f2a9f334-c427-42e0-8aed-3b95e81f411d.jpg', '85.00', '1', '85.00', '3', '胡歌', '441622********6645', '2026-05-12 10:38:56', '2026-05-12 10:38:56', '0');
 INSERT INTO `p_order_item` VALUES ('80', '61', '20260512110845937858', '4', '5', '早鸟票', '上海·2026CP32', 'http://localhost:8080/upload/f2a9f334-c427-42e0-8aed-3b95e81f411d.jpg', '85.00', '1', '85.00', '3', '胡歌', '441622********6645', '2026-05-12 11:08:45', '2026-05-12 11:08:45', '0');
+INSERT INTO `p_order_item` VALUES ('81', '62', '20260512145613229849', '1', null, '', '海贼王 路飞 五档尼卡', 'http://localhost:8080/upload/e58c3aba-912d-45f4-9aef-5b506cdd8802.jpg', '1100.00', '1', '3300.00', null, null, null, '2026-05-12 14:56:13', '2026-05-12 14:56:13', '0');
+INSERT INTO `p_order_item` VALUES ('82', '62', '20260512145613229849', '1', null, '', '海贼王 路飞 五档尼卡', 'http://localhost:8080/upload/e58c3aba-912d-45f4-9aef-5b506cdd8802.jpg', '1100.00', '1', '3300.00', null, null, null, '2026-05-12 14:56:13', '2026-05-12 14:56:13', '0');
+INSERT INTO `p_order_item` VALUES ('83', '62', '20260512145613229849', '1', null, '', '海贼王 路飞 五档尼卡', 'http://localhost:8080/upload/e58c3aba-912d-45f4-9aef-5b506cdd8802.jpg', '1100.00', '1', '3300.00', null, null, null, '2026-05-12 14:56:13', '2026-05-12 14:56:13', '0');
+INSERT INTO `p_order_item` VALUES ('84', '63', '20260512145643701239', '4', '6', 'VIP票', '上海·2026CP32', 'http://localhost:8080/upload/f2a9f334-c427-42e0-8aed-3b95e81f411d.jpg', '158.00', '1', '474.00', '5', '纳兹', '442516********1648', '2026-05-12 14:56:43', '2026-05-12 14:56:43', '0');
+INSERT INTO `p_order_item` VALUES ('85', '63', '20260512145643701239', '4', '6', 'VIP票', '上海·2026CP32', 'http://localhost:8080/upload/f2a9f334-c427-42e0-8aed-3b95e81f411d.jpg', '158.00', '1', '474.00', '4', '真彭于晏', '442534********2356', '2026-05-12 14:56:43', '2026-05-12 14:56:43', '0');
+INSERT INTO `p_order_item` VALUES ('86', '63', '20260512145643701239', '4', '6', 'VIP票', '上海·2026CP32', 'http://localhost:8080/upload/f2a9f334-c427-42e0-8aed-3b95e81f411d.jpg', '158.00', '1', '474.00', '3', '胡歌', '441622********6645', '2026-05-12 14:56:43', '2026-05-12 14:56:43', '0');
 
 -- ----------------------------
 -- Table structure for p_product
@@ -856,9 +873,9 @@ CREATE TABLE `p_product` (
 -- ----------------------------
 -- Records of p_product
 -- ----------------------------
-INSERT INTO `p_product` VALUES ('1', '海贼王 路飞 五档尼卡', '29', '1', '', '1100.00', '1399.00', '76', '100', '1', '1', '海贼王,路飞,热门', '0', '0', '1', '2026-01-23 15:49:52', '2026-05-09 12:01:38', '13');
+INSERT INTO `p_product` VALUES ('1', '海贼王 路飞 五档尼卡', '29', '1', '', '1100.00', '1399.00', '73', '100', '1', '1', '海贼王,路飞,热门', '0', '0', '1', '2026-01-23 15:49:52', '2026-05-12 14:56:16', '16');
 INSERT INTO `p_product` VALUES ('2', '魔女之旅 周边吧唧', '31', '2', '', '25.00', '30.00', '179', '200', '1', '1', '伊蕾娜,魔女之旅,热门,新品', '0', '0', null, '2026-01-27 18:33:15', '2026-03-24 16:48:42', '5');
-INSERT INTO `p_product` VALUES ('4', '上海·2026CP32', '40', '4', '', '85.00', '95.00', '9967', '10000', '1', '1', '漫展,CP,上海,热门', '1', '1', '2', '2026-02-14 12:48:10', '2026-05-12 11:08:48', '33');
+INSERT INTO `p_product` VALUES ('4', '上海·2026CP32', '40', '4', '', '85.00', '95.00', '9964', '10000', '1', '1', '漫展,CP,上海,热门', '1', '1', '2', '2026-02-14 12:48:10', '2026-05-12 14:56:47', '36');
 INSERT INTO `p_product` VALUES ('5', '七龙珠 卡卡罗特 手办', '29', '1', '', '1399.00', '1599.00', '9996', '10000', '1', '1', '七龙珠,好评如潮!', '0', '0', null, '2026-03-20 10:50:16', '2026-05-09 11:44:53', '4');
 INSERT INTO `p_product` VALUES ('6', '广州 萤火虫 5.1', '40', '4', '', '75.00', '80.00', '30000', '30000', '1', '1', '漫展,萤火虫,动漫,新品', '1', '1', '3', '2026-03-20 10:59:18', '2026-05-09 11:44:54', '0');
 INSERT INTO `p_product` VALUES ('7', '游戏人生  白 手办', '30', '1', '', '99.00', '109.00', '995', '1000', '1', '1', '游戏人生,好评如潮!', '0', '0', null, '2026-03-20 16:47:15', '2026-05-09 11:44:56', '5');
@@ -893,7 +910,7 @@ CREATE TABLE `p_product_collect` (
 -- ----------------------------
 -- Records of p_product_collect
 -- ----------------------------
-INSERT INTO `p_product_collect` VALUES ('1', '1999834598331097089', '2', '2026-03-16 15:05:10', '2026-03-16 15:47:23', '0');
+INSERT INTO `p_product_collect` VALUES ('1', '1999834598331097089', '2', '2026-03-16 15:05:10', '2026-05-14 09:43:36', '1');
 INSERT INTO `p_product_collect` VALUES ('4', '1999834598331097089', '1', '2026-03-16 15:47:05', '2026-03-24 10:31:51', '0');
 INSERT INTO `p_product_collect` VALUES ('5', '1999847752930926594', '1', '2026-03-16 17:18:32', '2026-03-16 17:18:32', '0');
 
@@ -1096,7 +1113,7 @@ CREATE TABLE `ticket_verify_log` (
   KEY `idx_order_id` (`order_id`),
   KEY `idx_verify_code` (`verify_code`),
   KEY `idx_create_time` (`create_time`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='票务核销日志表';
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='票务核销日志表';
 
 -- ----------------------------
 -- Records of ticket_verify_log
@@ -1106,6 +1123,9 @@ INSERT INTO `ticket_verify_log` VALUES ('2', '55', '21', '910574-01', 'zk', '127
 INSERT INTO `ticket_verify_log` VALUES ('3', '58', '26', '727751-02', 'ZK', '127.0.0.1', '1', null, '2026-05-12 10:26:38');
 INSERT INTO `ticket_verify_log` VALUES ('4', '55', '22', '910574-02', 'zk', '127.0.0.1', '1', null, '2026-05-12 10:28:07');
 INSERT INTO `ticket_verify_log` VALUES ('5', '60', '28', '918425-01', 'sdd', '127.0.0.1', '1', null, '2026-05-12 10:47:00');
+INSERT INTO `ticket_verify_log` VALUES ('6', '63', '30', '701239-01', 'ZK', '127.0.0.1', '1', null, '2026-05-12 14:59:05');
+INSERT INTO `ticket_verify_log` VALUES ('7', '63', '31', '701239-02', 'ZK', '127.0.0.1', '1', null, '2026-05-12 14:59:09');
+INSERT INTO `ticket_verify_log` VALUES ('8', '63', '32', '701239-03', 'ZK', '127.0.0.1', '1', null, '2026-05-12 14:59:12');
 
 -- ----------------------------
 -- Table structure for u_cart
@@ -1155,12 +1175,12 @@ CREATE TABLE `u_user` (
 -- ----------------------------
 -- Records of u_user
 -- ----------------------------
-INSERT INTO `u_user` VALUES ('1999834598331097089', 'admin', '$2a$10$NgZf6vrlJ.jB4VPSmPTp8OEZOq1Huh8rCM8NSuiMGqUjM9JcQH.zO', '管理员1', '13544164655', 'admin', '1', 'http://localhost:8080/avatar/e947ea950c22415fa86455c158574440.jpg', '987067071@qq.com', '441622200209142394', '2025-12-14 19:49:14', '2026-03-27 16:37:26');
+INSERT INTO `u_user` VALUES ('1999834598331097089', 'admin', '$2a$10$NgZf6vrlJ.jB4VPSmPTp8OEZOq1Huh8rCM8NSuiMGqUjM9JcQH.zO', '管理员1', '13544164655', 'admin', '1', 'http://localhost:8080/avatar/9c766876a0f84e48ba9546e56fa07d2e.jpg', '987067071@qq.com', '441622200209142394', '2025-12-14 19:49:14', '2026-05-12 15:00:37');
 INSERT INTO `u_user` VALUES ('1999847752930926594', 'zk', '$2a$10$6UWLKD4MQd5wVlYZRx57luTetiDrkro3cR.X1hDQW2KPMPVO85qzu', '雾雨魔理沙', '13544164509', 'manager', '1', 'http://localhost:8080/avatar/4ed318398cec47c297b423f1b84f4a42.jpg', '', '', '2025-12-14 19:49:21', '2026-03-20 14:46:02');
 INSERT INTO `u_user` VALUES ('2000107848118272001', 'lzk', '$2a$10$TW.taCupEB5ImVTBQQoXDeA8zsbgdnHK.xk8W5zZjKQhGoVlMjFO6', 'lzkss', '13544154444', 'leader', '1', '', '', '', '2025-12-14 19:49:24', '2026-03-19 18:00:23');
 INSERT INTO `u_user` VALUES ('2000219241932894209', 'gyh', '$2a$10$9MybqofJXJ3zpi8jHjn5bOTiHtIADddDjOakHEh06Q0ZQiGfAuHB6', 'gggg', '13442321123', 'consumer', '1', 'http://localhost:8080/avatar/34facd0d70434469ae9386b380e276fe.jpg', '', '', '2025-12-14 19:49:27', '2026-03-30 11:28:05');
 INSERT INTO `u_user` VALUES ('2002614823964082177', 'test_manager01', '$2a$10$WOKcCzTVYzmjA4dHOvdw/e9kBEalwwJAWG6fJ5o3reTj7P.87e/N6', '测试经理01', '13800138000', 'manager', '1', '', 'test_manager01@example.com', '440101199001011234', '2025-12-21 13:39:15', '2026-03-20 14:46:43');
-INSERT INTO `u_user` VALUES ('2012032783522684930', 'test1', '$2a$10$d8VjK49yA9aTjP6baNj78es3ZGgjspRq0MGgB85P07vjsK/q6I4j.', 'zzz1', '', 'manager', '1', '', '', '', '2026-01-16 13:22:52', '2026-02-12 11:49:06');
+INSERT INTO `u_user` VALUES ('2012032783522684930', 'test1', '$2a$10$zEO7fpI5f0q5HvzoO9ev6.IXTx4vN.xMa09k4j2aDjg6osVd8z.NO', 'zzz1', '', 'leader', '1', '', '', '', '2026-01-16 13:22:52', '2026-05-12 15:00:22');
 INSERT INTO `u_user` VALUES ('2012032878855020546', 'test2', '$2a$10$eXfo8d7fxv5tlqg2.UXPCuW1t8q5sRd6ozexymzomyVkUps0Ifwny', 'zzzzz', '', 'leader', '1', '', '', '', '2026-01-16 13:23:15', '2026-01-16 13:23:15');
 INSERT INTO `u_user` VALUES ('2012032935754948609', 'test3', '$2a$10$mo0bLEKRJ5W3ifT37SgNl.vI.m27LHJCgeLhA3uc81JB6HtBn0OhG', 'zczcz', '', 'member', '1', '', '', '', '2026-01-16 13:23:28', '2026-01-16 13:23:28');
 INSERT INTO `u_user` VALUES ('2012032986090790914', 'test4', '$2a$10$L3BLoCcEtrzcEDwNVD8sQuxQAtvW1ToF1f2Ar6qq4aOecI.X5WS3.', '13213123', '', 'manager', '1', '', '', '', '2026-01-16 13:23:40', '2026-01-16 13:24:24');
